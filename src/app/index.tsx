@@ -1,10 +1,12 @@
-import { JournalEntry } from "@/components/journal-entry";
+import {
+  JournalEntryPage
+} from "@/components/journal-entry-page";
 import { View } from "react-native";
 
 export default function HomeScreen() {
   return (
     <View>
-      <JournalEntry />
+      <JournalEntryPage />
     </View>
   );
 }

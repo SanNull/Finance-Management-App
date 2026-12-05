@@ -42,5 +42,9 @@ export function useDatabaseOperations() {
     `);
   }
 
-  return { insertEntry, gatherEntries, deleteEntryDatabase };
+  async function gatherTags() {
+    await db.execAsync("SELECT tags FROM journalEntries");
+  }
+
+  return { insertEntry, gatherEntries, gatherTags, deleteEntryDatabase };
 }

@@ -12,7 +12,7 @@ import {
 } from "react-native";
 import { JournalForm } from "./journal-form";
 
-export function JournalEntry() {
+export function JournalEntryPage() {
   const [bttnPressed, setButton] = useState(false);
   const [isIncome, setIncome] = useState(false);
   const [list, setList] = useState<IJournalEntry[]>([]);
