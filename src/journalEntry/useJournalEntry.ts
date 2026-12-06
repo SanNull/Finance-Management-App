@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IJournalEntry } from "./interfaces/IJournalEntry";
+import { IJournalEntry } from "./IJournalEntry";
 
 export function useJournalEntry() {
   const [date, setDate] = useState("");

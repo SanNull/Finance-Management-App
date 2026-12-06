@@ -1,5 +1,5 @@
-import { useDatabaseOperations } from "@/data/useDatabaseOperations";
-import { useJournalEntry } from "@/model/useJournalEntry";
+import { useDatabaseOperations } from "@/database/useDatabaseOperations";
+import { useJournalEntry } from "@/journalEntry/useJournalEntry";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { format } from "date-fns";
 import { useEffect, useState } from "react";

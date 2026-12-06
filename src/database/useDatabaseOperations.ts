@@ -1,4 +1,4 @@
-import { IJournalEntry } from "@/model/interfaces/IJournalEntry";
+import { IJournalEntry } from "@/journalEntry/IJournalEntry";
 import * as SQLite from "expo-sqlite";
 
 export function useDatabaseOperations() {

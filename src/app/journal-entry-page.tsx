@@ -1,6 +1,6 @@
-import { useDatabaseOperations } from "@/data/useDatabaseOperations";
-import { IJournalEntry } from "@/model/interfaces/IJournalEntry";
-import { useJournalEntryOpertations } from "@/model/useJournalEntryOperations";
+import { useDatabaseOperations } from "@/database/useDatabaseOperations";
+import { IJournalEntry } from "@/journalEntry/IJournalEntry";
+import { useJournalEntryOpertations } from "@/journalEntry/useJournalEntryOperations";
 import { useEffect, useState } from "react";
 import {
   Button,
@@ -10,7 +10,7 @@ import {
   Text,
   View,
 } from "react-native";
-import { JournalForm } from "./journal-form";
+import { JournalForm } from "../components/journal-form";
 
 export function JournalEntryPage() {
   const [bttnPressed, setButton] = useState(false);

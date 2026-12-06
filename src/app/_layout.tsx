@@ -1,4 +1,4 @@
-import { initDatabase } from "@/data/EntriesDatabase";
+import { initDatabase } from "@/database/EntriesDatabase";
 import { Slot } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
 

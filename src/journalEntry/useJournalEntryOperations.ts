@@ -1,5 +1,5 @@
-import { useDatabaseOperations } from "@/data/useDatabaseOperations";
-import { IJournalEntry } from "./interfaces/IJournalEntry";
+import { useDatabaseOperations } from "@/database/useDatabaseOperations";
+import { IJournalEntry } from "./IJournalEntry";
 
 export function useJournalEntryOpertations() {
   const DatabaseOperations = useDatabaseOperations();
