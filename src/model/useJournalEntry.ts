@@ -19,7 +19,6 @@ export function useJournalEntry() {
   };
 
   function clearFields() {
-    setDate("");
     setDescription("");
     setValue("");
     setTags([]);

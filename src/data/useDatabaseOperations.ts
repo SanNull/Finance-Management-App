@@ -27,7 +27,7 @@ export function useDatabaseOperations() {
   }
 
   async function gatherEntries() {
-    const query = "SELECT * FROM journalEntries";
+    const query = "SELECT * FROM journalEntries ORDER BY date DESC";
     try {
       const response = await db.getAllAsync<IJournalEntry>(query);
       return response;
@@ -36,14 +36,14 @@ export function useDatabaseOperations() {
     }
   }
 
+  async function gatherTags() {
+    await db.execAsync("SELECT tags FROM journalEntries");
+  }
+
   async function deleteEntryDatabase() {
     await db.execAsync(`
     DROP TABLE IF EXISTS journalEntries
     `);
-  }
-
-  async function gatherTags() {
-    await db.execAsync("SELECT tags FROM journalEntries");
   }
 
   return { insertEntry, gatherEntries, gatherTags, deleteEntryDatabase };

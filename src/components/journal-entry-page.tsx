@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import {
   Button,
   Dimensions,
+  SectionList,
   StyleSheet,
   Text,
   View,
-  VirtualizedList,
 } from "react-native";
 import { JournalForm } from "./journal-form";
 
@@ -25,42 +25,55 @@ export function JournalEntryPage() {
     journalEntryOperations.addEntry(entry);
   };
 
-  useEffect(() => {
-    getEntries();
-  }, [bttnPressed]);
-
   const getEntries = async () => {
     setList(await journalEntryOperations.getEntryList());
   };
 
   const getItem = (_data: unknown, index: number): IJournalEntry => list[index];
+  const getOK = (_data: unknown, index: string): IJournalEntry[] =>
+    getEntriesByDate()[index];
+  const getEntriesByDate = () => {
+    var dates: string[] = [];
+    list.forEach((element) => {
+      if (dates.indexOf(element.date) == -1) {
+        dates.push(element.date);
+      }
+    });
+    var group: any = [];
+    dates.forEach((element) => {
+      group.push({
+        title: element,
+        data: list.filter((v) => v.date == element),
+      });
+    });
+    return group;
+  };
+
+  useEffect(() => {
+    getEntries();
+  }, [bttnPressed]);
 
   return (
     <View style={styles.container}>
-      <VirtualizedList
-        style={styles.entryList}
-        renderItem={({ item }: { item: IJournalEntry }) => (
+      <SectionList
+        sections={getEntriesByDate()}
+        renderItem={({ item }) => (
           <Text>
-            {item.date} {item.value} {item.description}{" "}
+            {item.value} {item.description}{" "}
             {item.isIncome ? " Entrada " : " Saída "}
             {item.account}
             {item.tags}
           </Text>
         )}
-        keyExtractor={(item) => String(item.key)}
-        getItemCount={() => list.length}
-        getItem={getItem}
-      ></VirtualizedList>
+        renderSectionHeader={({ section: { title } }) => <Text>{title}</Text>}
+      />
       <JournalForm
         formVisible={bttnPressed}
         isIncome={isIncome}
         onConfirm={onConfirm}
       />
       <View style={styles.button}>
-        <Button
-          title="Adicionar Entrada"
-          onPress={() => setButton(true)}
-        ></Button>
+        <Button title="+" onPress={() => setButton(true)}></Button>
         <Button
           title="Remover Tabela"
           onPress={() => {
@@ -80,7 +93,7 @@ const styles = StyleSheet.create({
     left: "25%",
     right: "50%",
     width: "50%",
-    margin: 3,
+    margin: 100,
   },
   entry: {
     height: Dimensions.get("window").height / 2,

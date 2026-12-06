@@ -71,7 +71,9 @@ export function JournalForm({
         <Button
           title="Confirmar"
           onPress={() => {
+            console.log("data is" + date.toDateString());
             journalEntryHook.setAccount("Conta Corrente");
+            console.log("entry is" + journalEntryHook.journalEntry.date);
             journalEntryHook.setIsIncome(isIncome);
             journalEntryHook.clearFields();
             onConfirm(journalEntryHook.journalEntry);
