@@ -8,6 +8,10 @@ export function useJournalEntryOpertations() {
     DatabaseOperations.insertEntry(entry);
   }
 
+  function removeEntry(entryKey: number) {
+    DatabaseOperations.removeEntry(entryKey);
+  }
+
   async function getEntryList() {
     try {
       const entries = await DatabaseOperations.gatherEntries();
@@ -17,5 +21,5 @@ export function useJournalEntryOpertations() {
     }
   }
 
-  return { addEntry, getEntryList };
+  return { addEntry, removeEntry, getEntryList };
 }

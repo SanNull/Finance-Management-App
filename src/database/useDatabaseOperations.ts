@@ -17,8 +17,22 @@ export function useDatabaseOperations() {
         $account: entry.account,
         $isIncome: Number(entry.isIncome),
       });
+    } catch (error) {
+      throw error;
+    } finally {
+      await statement.finalizeAsync();
+    }
+  }
 
-      console.log(result.lastInsertRowId);
+  async function removeEntry(entryKey: number) {
+    const statement = await db.prepareAsync(
+      "DELETE FROM journalEntries WHERE key=$key",
+    );
+    try {
+      const result = await statement.executeAsync({
+        $key: entryKey,
+      });
+      console.log(result);
     } catch (error) {
       throw error;
     } finally {
@@ -46,5 +60,11 @@ export function useDatabaseOperations() {
     `);
   }
 
-  return { insertEntry, gatherEntries, gatherTags, deleteEntryDatabase };
+  return {
+    insertEntry,
+    removeEntry,
+    gatherEntries,
+    gatherTags,
+    deleteEntryDatabase,
+  };
 }
